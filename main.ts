@@ -16,9 +16,10 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outputDir, { recursive: true });
 
 try {
+  // This copy is the whole scored staging step: the house reads POSTS.json from /output.
   copyFileSync(join(botDir, 'POSTS.json'), join(outputDir, 'POSTS.json'));
 } catch (err) {
   const detail = err instanceof Error ? err.message : String(err);
-  console.error(`Could not copy POSTS.json from ${botDir}: ${detail}`);
+  console.error(`POSTS.json staging failed: could not copy POSTS.json from ${botDir}: ${detail}`);
   process.exit(1);
 }
